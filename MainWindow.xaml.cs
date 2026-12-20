@@ -1635,9 +1635,9 @@ small{display:block;color:#60758b;margin-top:54px;font-size:11px;letter-spacing:
             OnPropertyChanged(nameof(CanOpen));
         }
 
-        private static string FormatBytes(long value)
+        private static string FormatBytes(double value)
         {
-            var number = (double)Math.Max(0, value);
+            var number = Math.Max(0d, value);
             var unit = "Б";
             if (number >= 1024) { number /= 1024; unit = "КБ"; }
             if (number >= 1024) { number /= 1024; unit = "МБ"; }
