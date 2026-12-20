@@ -1,0 +1,48 @@
+name: Build NEXORA
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Publish Windows x64
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore NEXORA.csproj
+
+      - name: Publish self-contained executable
+        run: dotnet publish NEXORA.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true --output publish
+
+      - name: Generate SHA-256 and ZIP package
+        shell: pwsh
+        run: |
+          $exe = Join-Path $PWD "publish/NEXORA.exe"
+          if (!(Test-Path $exe)) {
+            throw "NEXORA.exe was not produced by dotnet publish."
+          }
+          $hash = (Get-FileHash -Path $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  NEXORA.exe" | Set-Content -Path "publish/NEXORA.exe.sha256" -Encoding ascii
+          Compress-Archive -Path "publish/*" -DestinationPath "NEXORA-win-x64.zip" -Force
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXORA-win-x64
+          path: NEXORA-win-x64.zip
+          if-no-files-found: error
+          retention-days: 30

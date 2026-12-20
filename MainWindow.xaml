@@ -1,0 +1,358 @@
+<Window x:Class="NEXORA.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:primitives="clr-namespace:System.Windows.Controls.Primitives;assembly=PresentationFramework"
+        Title="NEXORA"
+        Width="1280"
+        Height="820"
+        MinWidth="880"
+        MinHeight="560"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0"
+                            ResizeBorderThickness="6"
+                            GlassFrameThickness="0"
+                            CornerRadius="10"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style x:Key="ChromeButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ChromeButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ChromeButtonBorder" Property="Background" Value="{DynamicResource HoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ChromeButtonBorder" Property="Opacity" Value="0.72" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.35" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="WindowControlStyle" TargetType="Button" BasedOn="{StaticResource ChromeButtonStyle}">
+            <Setter Property="Width" Value="42" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+
+        <Style x:Key="ToolButtonStyle" TargetType="Button" BasedOn="{StaticResource ChromeButtonStyle}">
+            <Setter Property="Width" Value="38" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="FontSize" Value="18" />
+        </Style>
+
+        <Style x:Key="TabCloseButtonStyle" TargetType="Button" BasedOn="{StaticResource ChromeButtonStyle}">
+            <Setter Property="Width" Value="21" />
+            <Setter Property="Height" Value="21" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="8,0,0,0" />
+        </Style>
+
+        <Style x:Key="TabItemStyle" TargetType="TabItem">
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="Padding" Value="9,4" />
+            <Setter Property="Margin" Value="2,2,2,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="TabBorder"
+                                Background="{DynamicResource CardBrush}"
+                                BorderBrush="{DynamicResource StrokeBrush}"
+                                BorderThickness="1,1,1,0"
+                                CornerRadius="7,7,0,0"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource WindowBrush}" />
+                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource HoverBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource WindowBrush}"
+            BorderBrush="{DynamicResource StrokeBrush}"
+            BorderThickness="1"
+            CornerRadius="9">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="46" />
+                <RowDefinition Height="54" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="24" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Background="{DynamicResource SurfaceBrush}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="154" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="36" />
+                    <ColumnDefinition Width="138" />
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0"
+                      Margin="13,0,0,0"
+                      MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="27"
+                                Height="27"
+                                CornerRadius="8"
+                                Background="{DynamicResource AccentBrush}"
+                                Margin="0,0,9,0">
+                            <TextBlock Text="N"
+                                       Foreground="{DynamicResource AccentTextBrush}"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="NEXORA"
+                                       Foreground="{DynamicResource TextBrush}"
+                                       FontSize="14"
+                                       FontWeight="Bold"
+                                       LetterSpacing="1.4" />
+                            <TextBlock Text="BROWSER"
+                                       Foreground="{DynamicResource MutedBrush}"
+                                       FontSize="8"
+                                       FontWeight="SemiBold"
+                                       Margin="0,-1,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <TabControl x:Name="Tabs"
+                            Grid.Column="1"
+                            Margin="4,7,4,0"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            ItemContainerStyle="{StaticResource TabItemStyle}"
+                            SelectionChanged="Tabs_SelectionChanged" />
+
+                <Button Grid.Column="2"
+                        Content="+"
+                        Style="{StaticResource ChromeButtonStyle}"
+                        FontSize="21"
+                        Margin="0,7,0,3"
+                        ToolTip="Новая вкладка (Ctrl+T)"
+                        Click="NewTabButton_Click" />
+
+                <StackPanel Grid.Column="3"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Margin="0,5,6,0">
+                    <Button x:Name="MinimizeButton"
+                            Content="—"
+                            Style="{StaticResource WindowControlStyle}"
+                            Click="MinimizeButton_Click"
+                            ToolTip="Свернуть" />
+                    <Button x:Name="MaximizeButton"
+                            Content="□"
+                            Style="{StaticResource WindowControlStyle}"
+                            Click="MaximizeButton_Click"
+                            ToolTip="Развернуть" />
+                    <Button x:Name="CloseButton"
+                            Content="×"
+                            Style="{StaticResource WindowControlStyle}"
+                            Click="CloseButton_Click"
+                            ToolTip="Закрыть">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="CloseBorder" Background="Transparent" CornerRadius="6">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="CloseBorder" Property="Background" Value="#D83E4C" />
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="CloseBorder" Property="Opacity" Value="0.75" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1"
+                  Background="{DynamicResource SurfaceBrush}"
+                  Margin="0,0,0,1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Content="‹" Style="{StaticResource ToolButtonStyle}"
+                        Click="BackButton_Click" ToolTip="Назад" />
+                <Button x:Name="ForwardButton" Grid.Column="1" Content="›" Style="{StaticResource ToolButtonStyle}"
+                        Click="ForwardButton_Click" ToolTip="Вперёд" />
+                <Button Grid.Column="2" Content="↻" Style="{StaticResource ToolButtonStyle}"
+                        Click="ReloadButton_Click" ToolTip="Обновить" />
+                <Button Grid.Column="3" Content="⌂" Style="{StaticResource ToolButtonStyle}"
+                        Click="HomeButton_Click" ToolTip="Домой" />
+
+                <Border Grid.Column="4"
+                        Background="{DynamicResource CardBrush}"
+                        BorderBrush="{DynamicResource StrokeBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Margin="8,7,8,7">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="32" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="34" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0"
+                                   Text="⌕"
+                                   FontSize="20"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                        <TextBox x:Name="AddressBox"
+                                 Grid.Column="1"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 Foreground="{DynamicResource TextBrush}"
+                                 CaretBrush="{DynamicResource AccentBrush}"
+                                 FontSize="13"
+                                 VerticalContentAlignment="Center"
+                                 Padding="2,0"
+                                 ToolTip="Введите адрес сайта или поисковый запрос"
+                                 KeyDown="AddressBox_KeyDown" />
+                        <Button Grid.Column="2"
+                                Content="↵"
+                                Style="{StaticResource ChromeButtonStyle}"
+                                Foreground="{DynamicResource AccentBrush}"
+                                Click="GoButton_Click"
+                                ToolTip="Перейти" />
+                    </Grid>
+                </Border>
+
+                <primitives:ToggleButton x:Name="GameModeToggle"
+                                         Grid.Column="5"
+                                         Content="GAME MODE"
+                                         IsChecked="False"
+                                         Checked="GameModeToggle_StateChanged"
+                                         Unchecked="GameModeToggle_StateChanged"
+                                         Foreground="{DynamicResource TextBrush}"
+                                         Background="{DynamicResource CardBrush}"
+                                         BorderBrush="{DynamicResource StrokeBrush}"
+                                         BorderThickness="1"
+                                         Cursor="Hand"
+                                         FontSize="10"
+                                         FontWeight="Bold"
+                                         Padding="12,0"
+                                         Margin="0,7,8,7">
+                    <primitives:ToggleButton.Template>
+                        <ControlTemplate TargetType="primitives:ToggleButton">
+                            <Border x:Name="GameBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="9"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="GameBorder" Property="Background" Value="{DynamicResource AccentBrush}" />
+                                    <Setter TargetName="GameBorder" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="GameBorder" Property="Opacity" Value="0.86" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </primitives:ToggleButton.Template>
+                </primitives:ToggleButton>
+
+                <ComboBox x:Name="ThemeSelector"
+                          Grid.Column="6"
+                          Width="105"
+                          Height="36"
+                          Margin="0,7,10,7"
+                          VerticalContentAlignment="Center"
+                          Background="{DynamicResource CardBrush}"
+                          Foreground="{DynamicResource TextBrush}"
+                          BorderBrush="{DynamicResource StrokeBrush}"
+                          SelectionChanged="ThemeSelector_SelectionChanged"
+                          ToolTip="Тема оформления">
+                    <ComboBoxItem Content="Nebula" />
+                    <ComboBoxItem Content="Inferno" />
+                    <ComboBoxItem Content="Violet" />
+                </ComboBox>
+            </Grid>
+
+            <ContentControl x:Name="BrowserHost"
+                            Grid.Row="2"
+                            Background="#FFFFFF"
+                            ClipToBounds="True" />
+
+            <Grid Grid.Row="3" Background="{DynamicResource SurfaceBrush}">
+                <TextBlock x:Name="StatusText"
+                           Text="Готово"
+                           Foreground="{DynamicResource MutedBrush}"
+                           FontSize="10"
+                           VerticalAlignment="Center"
+                           Margin="12,0,0,0" />
+                <TextBlock x:Name="ModeText"
+                           Text="NEXORA • Обычный режим"
+                           Foreground="{DynamicResource MutedBrush}"
+                           FontSize="10"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"
+                           Margin="0,0,12,0" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
