@@ -77,6 +77,20 @@
             <Setter Property="Margin" Value="8,0,0,0" />
         </Style>
 
+        <Style x:Key="TabStripOnlyStyle" TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabControl">
+                        <Grid KeyboardNavigation.TabNavigation="Local">
+                            <TabPanel IsItemsHost="True" KeyboardNavigation.TabIndex="1" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style x:Key="TabItemStyle" TargetType="TabItem">
             <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
             <Setter Property="Padding" Value="9,4" />
@@ -151,8 +165,7 @@
                             <TextBlock Text="NEXORA"
                                        Foreground="{DynamicResource TextBrush}"
                                        FontSize="14"
-                                       FontWeight="Bold"
-                                       LetterSpacing="1.4" />
+                                       FontWeight="Bold" />
                             <TextBlock Text="BROWSER"
                                        Foreground="{DynamicResource MutedBrush}"
                                        FontSize="8"
@@ -163,6 +176,7 @@
                 </Grid>
 
                 <TabControl x:Name="Tabs"
+                            Style="{StaticResource TabStripOnlyStyle}"
                             Grid.Column="1"
                             Margin="4,7,4,0"
                             Background="Transparent"
@@ -230,7 +244,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <Button Grid.Column="0" Content="‹" Style="{StaticResource ToolButtonStyle}"
+                <Button x:Name="BackButton" Grid.Column="0" Content="‹" Style="{StaticResource ToolButtonStyle}"
                         Click="BackButton_Click" ToolTip="Назад" />
                 <Button x:Name="ForwardButton" Grid.Column="1" Content="›" Style="{StaticResource ToolButtonStyle}"
                         Click="ForwardButton_Click" ToolTip="Вперёд" />
